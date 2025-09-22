@@ -1,0 +1,199 @@
+<div class="mb-4 text-center">
+  <h4>CADASTRO DE CLIENTE</h4>
+</div>
+
+<div [ngClass]="{ 'show': mensagem() != '' }" class="alert alert-{{tipoMensagem()}} alert-dismissible fade show">
+    <strong>{{ mensagem() }}</strong>
+    <button type="button" class="btn-close" aria-label="Close" (click)="mensagem.set('')"></button>
+</div>
+
+<form [formGroup]="formCadastrarCliente" (ngSubmit)="cadastrarCliente()">
+
+  <div class="row g-2">
+    <!-- Nome -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="nome" formControlName="nome" placeholder="Nome completo"
+        maxlength="100" oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g,'')"
+        (input)="formCadastrarCliente.get('nome')?.setValue(toTitleCase($event.target.value), { emitEvent: false })" />
+      <label for="nome">Nome</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('nome')?.invalid && formCadastrarCliente.get('nome')?.touched">
+        Nome inválido.
+      </div>
+    </div>
+
+    <!-- CPF (com máscara compatível com o pattern do TS) -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="cpf" formControlName="cpf" placeholder="000.000.000-00"
+        mask="000.000.000-00" />
+      <label for="cpf">CPF</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('cpf')?.touched && formCadastrarCliente.get('cpf')?.invalid">
+        CPF inválido
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-2">
+    <!-- Data de nascimento (AAAA-MM-DD) -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="dataNasc" formControlName="dataNasc" placeholder="dd/mm/aaaa"
+        mask="00/00/0000" />
+      <label for="dataNasc">Data de nascimento</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('dataNasc')?.touched && formCadastrarCliente.get('dataNasc')?.invalid">
+        Data inválida
+      </div>
+    </div>
+
+    <!-- WhatsApp (com máscara compatível com o pattern do TS) -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="whatsapp" formControlName="whatsapp" placeholder="(21)96525-0053"
+        mask="(00)00000-0000" />
+      <label for="whatsapp">WhatsApp</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('whatsapp')?.touched && formCadastrarCliente.get('whatsapp')?.invalid">
+        WhatsApp inválido
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-2" [formGroup]="formCep">
+    <div class="form-floating mb-3 col-md-4">
+      <input type="text" class="form-control" id="cep" formControlName="cep"
+             placeholder="00000000" mask="00000000" inputmode="numeric" pattern="[0-9]*" />
+      <label for="cep">CEP</label>
+      <div class="text-danger"
+           *ngIf="formCep.get('cep')?.touched && formCep.get('cep')?.invalid">
+        CEP inválido
+      </div>
+    </div>
+    <div class="mb-3 col-md-4 d-flex align-items-center">
+      <button type="button" class="btn btn-dark"
+              (click)="consultarCep()"
+              [disabled]="formCep.get('cep')?.invalid">
+        Localizar
+      </button>
+    </div>
+  </div>
+
+
+  <div class="row g-2">
+    <!-- Rua -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="rua" formControlName="rua" placeholder="Rua" maxlength="100"
+        oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g,'')"
+        (input)="formCadastrarCliente.get('rua')?.setValue(toTitleCase($event.target.value), { emitEvent: false })" />
+      <label for="rua">Rua</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('rua')?.touched && formCadastrarCliente.get('rua')?.invalid">
+        Nome da rua inválido
+      </div>
+    </div>
+    <!-- Número -->
+    <div class="form-floating mb-3 col-md-2">
+      <input type="text" class="form-control" id="numero" formControlName="numero" placeholder="Número"
+        maxlength="10" />
+      <label for="numero">Número</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('numero')?.touched && formCadastrarCliente.get('numero')?.invalid">
+        Número inválido
+      </div>
+    </div>
+    <!-- Complemento -->
+    <div class="form-floating mb-3 col-md-2">
+      <input type="text" class="form-control" id="complemento" formControlName="complemento" placeholder="Complemento"
+        maxlength="20" />
+      <label for="complemento">Complemento</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('complemento')?.touched && formCadastrarCliente.get('complemento')?.invalid">
+        Máx. 20 caracteres
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-2">
+    <!-- Bairro -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="bairro" formControlName="bairro" placeholder="Bairro" maxlength="100"
+        oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s'-]/g,'')"
+        (input)="formCadastrarCliente.get('bairro')?.setValue(toTitleCase($event.target.value), { emitEvent: false })" />
+      <label for="bairro">Bairro</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('bairro')?.touched && formCadastrarCliente.get('bairro')?.invalid">
+        Bairro inválido
+      </div>
+    </div>
+
+    <!-- Cidade -->
+    <div class="form-floating mb-3 col-md">
+      <input type="text" class="form-control" id="cidade" formControlName="cidade" placeholder="Cidade" maxlength="100"
+        oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g,'')"
+        (input)="formCadastrarCliente.get('cidade')?.setValue(toTitleCase($event.target.value), { emitEvent: false })" />
+      <label for="cidade">Cidade</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('cidade')?.touched && formCadastrarCliente.get('cidade')?.invalid">
+        Cidade inválida
+      </div>
+    </div>
+
+    <!-- Estado (UF) -->
+    <div class="form-floating mb-3 col-md-1">
+      <select class="form-select" id="estado" formControlName="estado" aria-label="UF" placeholder="UF">
+        <option value="AC">AC</option>
+        <option value="AL">AL</option>
+        <option value="AP">AP</option>
+        <option value="AM">AM</option>
+        <option value="BA">BA</option>
+        <option value="CE">CE</option>
+        <option value="DF">DF</option>
+        <option value="ES">ES</option>
+        <option value="GO">GO</option>
+        <option value="MA">MA</option>
+        <option value="MT">MT</option>
+        <option value="MS">MS</option>
+        <option value="MG">MG</option>
+        <option value="PA">PA</option>
+        <option value="PB">PB</option>
+        <option value="PR">PR</option>
+        <option value="PE">PE</option>
+        <option value="PI">PI</option>
+        <option value="RJ">RJ</option>
+        <option value="RN">RN</option>
+        <option value="RS">RS</option>
+        <option value="RO">RO</option>
+        <option value="RR">RR</option>
+        <option value="SC">SC</option>
+        <option value="SP">SP</option>
+        <option value="SE">SE</option>
+        <option value="TO">TO</option>
+      </select>
+      <label for="estado">UF</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('estado')?.touched && formCadastrarCliente.get('estado')?.invalid">
+        Inválido
+      </div>
+    </div>
+
+    <!-- País -->
+    <div class="form-floating mb-3 col-md-2">
+      <input type="text" class="form-control" id="pais" formControlName="pais" placeholder="País" maxlength="100"
+        oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g,'')"
+        (input)="formCadastrarCliente.get('pais')?.setValue(toTitleCase($event.target.value), { emitEvent: false })" />
+      <label for="pais">País</label>
+      <div class="text-danger"
+        *ngIf="formCadastrarCliente.get('pais')?.touched && formCadastrarCliente.get('pais')?.invalid">
+        Inválido
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Botão -->
+  <div class="mb-3 text-center">
+    <input type="submit" class="btn" [class.btn-dark]="formCadastrarCliente.valid"
+      [class.btn-secondary]="formCadastrarCliente.invalid || formCep.invalid" [disabled]="formCadastrarCliente.invalid || formCep.invalid"
+      value="Cadastrar cliente" />
+  </div>
+
+</form>

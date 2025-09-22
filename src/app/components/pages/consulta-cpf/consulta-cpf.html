@@ -1,0 +1,20 @@
+<form [formGroup]="formCpf" (ngSubmit)="consultarCpf()">
+    <div class="form-floating mb-3 col-md-2">
+        <input type="text" class="form-control" id="cpf" formControlName="cpf" placeholder="00000000000" mask="00000000000" maxlength="11"
+        oninput="this.value = this.value.replace(/[^0-9]/g,'')"/>
+        <label for="cpf">CPF</label>
+        <div class="text-danger" *ngIf="formCpf.get('cpf')?.touched && formCpf.get('cpf')?.invalid">
+            CPF inválido
+        </div>
+    </div>
+
+    <!-- Botão -->
+  <div class="mb-3 text-center">
+    <input type="submit" class="btn" [class.btn-dark]="formCpf.valid" [class.btn-secondary]="formCpf.invalid" [disabled]="formCpf.invalid"
+      value="Consultar cliente" />
+  </div>
+</form>
+
+
+
+

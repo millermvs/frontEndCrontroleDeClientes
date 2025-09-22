@@ -1,0 +1,15 @@
+<p>consultar-cliente works!</p>
+
+<form [formGroup]="formCep" (ngSubmit)="buscarCep()">
+    <div class="form-floating mb-3 col-md-2">
+        <input type="text" class="form-control" id="cep" formControlName="cep" placeholder="00000000" mask="00000000" />
+        <label for="cep">CEP</label>
+        <div class="text-danger" *ngIf="formCep.get('cep')?.touched && formCep.get('cep')?.invalid">
+            CEP inválido
+        </div>
+    </div>
+
+    <div class="mb-3 text-center">
+        <input type="submit" class="btn-secondary" value="Buscar CEP" />
+    </div>
+</form>

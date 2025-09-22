@@ -1,0 +1,17 @@
+
+
+.alert.fade {
+  opacity: 1;               /* começa visível */
+  transition: opacity 1s ease-out; /* animação de 1 segundo */
+}
+
+.alert.fade:not(.show) {
+  opacity: 0;               /* quando remover .show, some suavemente */
+}
+
+.alert .btn-close {
+  width: 0.8rem;   /* largura do botão */
+  height: 0.8rem;  /* altura do botão */
+  font-size: 0.6rem; /* tamanho do ícone (o "x") */
+}
+
